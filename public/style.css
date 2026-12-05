@@ -1,16 +1,21 @@
 :root {
   color-scheme: light;
-  --surface-0: #f6f7f9;
+  /* Brand CI — บริษัท เมดิคอลเทรนด์ จำกัด (สีจากโลโก้ MT) */
+  --brand-navy: #043c70;     /* สีหลัก: ตัวอักษร MT */
+  --brand-navy-700: #032c53;
+  --brand-blue: #1c75bc;     /* สีรอง: น้ำในขวดแล็บ */
+  --brand-sky: #26a9e0;      /* สีเน้น: เครื่องหมาย + */
+  --brand-tint: #e8f2fb;
+
+  --surface-0: #f3f7fb;
   --surface-1: #ffffff;
-  --border: #e3e5e8;
-  --grid: #eceef1;
-  --text-primary: #191919;
-  --text-secondary: #666666;
-  --accent: #1b64be;
-  --series-1: #257de0;      /* ยอดน้ำยาจริง */
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --ref-line: #666666;      /* เส้นขั้นต่ำ (reference) */
+  --border: #dbe5ef;
+  --grid: #e9eff5;
+  --text-primary: #10233a;
+  --text-secondary: #5b6b7d;
+  --accent: #1c6db0;         /* ลิงก์ (ฟ้าแบรนด์ ปรับเข้มให้อ่านง่ายบนพื้นขาว) */
+  --series-1: #1c75bc;       /* ยอดน้ำยาจริง = brand blue */
+  --ref-line: #5b6b7d;       /* เส้นขั้นต่ำ (reference) */
   --good: #0aac23;
   --good-text: #006c10;
   --warning: #fbb315;
@@ -21,17 +26,16 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --surface-0: #111111;
-    --surface-1: #191919;
-    --border: #2e2e2e;
-    --grid: #262626;
-    --text-primary: #efefef;
-    --text-secondary: #9c9c9c;
-    --accent: #6aabf1;
-    --series-1: #338ced;
-    --series-2: #e76624;
-    --series-3: #00a888;
-    --ref-line: #9c9c9c;
+    --brand-tint: #12304f;
+    --surface-0: #0b1622;
+    --surface-1: #12202f;
+    --border: #233548;
+    --grid: #1b2b3c;
+    --text-primary: #e8eef5;
+    --text-secondary: #9aabbd;
+    --accent: #5fb8ea;
+    --series-1: #4fa3e0;
+    --ref-line: #9aabbd;
     --good-text: #0aac23;
   }
 }
@@ -44,21 +48,24 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
-h2 { font-size: 16px; margin: 0 0 12px; font-weight: 600; }
+h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; color: var(--brand-navy); }
+h2 { font-size: 16px; margin: 0 0 12px; font-weight: 600; color: var(--brand-navy); }
+@media (prefers-color-scheme: dark) { h1, h2 { color: var(--text-primary); } }
 .muted { color: var(--text-secondary); }
 .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 
 .topbar {
-  display: flex; align-items: center; gap: 24px; padding: 0 24px; height: 56px;
-  background: var(--surface-1); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 24px; padding: 0 24px; height: 60px;
+  background: var(--brand-navy); color: #fff; position: sticky; top: 0; z-index: 10;
+  border-bottom: 3px solid var(--brand-sky);
 }
-.brand { font-weight: 600; font-size: 16px; white-space: nowrap; }
-.brand span { color: var(--text-secondary); font-weight: 400; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; white-space: nowrap; color: #fff; }
+.brand img { width: 38px; height: 38px; border-radius: 8px; background: #fff; object-fit: contain; padding: 2px; }
+.brand span { color: #b9d7f0; font-weight: 400; }
 #nav { display: flex; gap: 4px; overflow-x: auto; }
-#nav a { padding: 6px 12px; border-radius: 8px; color: var(--text-secondary); white-space: nowrap; }
-#nav a:hover { background: var(--surface-0); text-decoration: none; }
-#nav a.active { color: var(--text-primary); background: var(--surface-0); font-weight: 500; }
+#nav a { padding: 6px 12px; border-radius: 8px; color: #cfe2f3; white-space: nowrap; }
+#nav a:hover { background: rgb(255 255 255 / .1); color: #fff; text-decoration: none; }
+#nav a.active { color: #fff; background: rgb(255 255 255 / .14); font-weight: 500; box-shadow: inset 0 -2px 0 var(--brand-sky); }
 .badge { background: var(--critical); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 11px; margin-left: 4px; }
 
 main { max-width: 1280px; margin: 0 auto; padding: 24px; }
@@ -72,13 +79,15 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 .stack > * + * { margin-top: 16px; }
 
 .kpi .label { color: var(--text-secondary); font-size: 13px; }
-.kpi .value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.card.kpi { border-top: 3px solid var(--brand-sky); }
+.kpi .value { color: var(--brand-navy); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
 .kpi .sub { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
-th { font-weight: 500; color: var(--text-secondary); font-size: 12.5px; white-space: nowrap; }
+th { font-weight: 500; color: var(--brand-navy); background: var(--brand-tint); font-size: 12.5px; white-space: nowrap; }
 tbody tr:hover { background: var(--surface-0); }
+@media (prefers-color-scheme: dark) { th { color: var(--text-secondary); } }
 .table-wrap { overflow-x: auto; }
 tfoot td { font-weight: 600; border-top: 1px solid var(--border); }
 
@@ -87,10 +96,13 @@ button, .btn {
   padding: 6px 14px; border-radius: 8px; cursor: pointer;
 }
 button:hover { border-color: var(--text-secondary); }
-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+button.primary:hover { background: var(--brand-navy-700); border-color: var(--brand-navy-700); }
+@media (prefers-color-scheme: dark) { button.primary { background: var(--brand-blue); border-color: var(--brand-blue); } }
 button.danger { color: var(--critical); }
 button.small { padding: 2px 10px; font-size: 13px; }
 
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand-sky); outline-offset: 0; border-color: var(--brand-sky); }
 input, select, textarea {
   font: inherit; color: inherit; background: var(--surface-1); border: 1px solid var(--border);
   border-radius: 8px; padding: 6px 10px; width: 100%;
@@ -138,10 +150,6 @@ dialog .error { color: var(--critical); margin-top: 10px; }
 .legend i.line { height: 0; border-top: 2px dashed var(--ref-line); border-radius: 0; vertical-align: 3px; width: 16px; }
 details.data-table summary { cursor: pointer; color: var(--text-secondary); font-size: 12.5px; margin-top: 8px; }
 
-.cvsa { display: grid; gap: 10px; }
-.cvsa-row { display: grid; grid-template-columns: 90px 1fr 120px; gap: 10px; align-items: center; font-size: 13px; }
-.cvsa-track { position: relative; height: 10px; background: var(--grid); border-radius: 5px; }
-.cvsa-fill { position: absolute; inset: 0 auto 0 0; background: var(--series-1); border-radius: 5px; }
 
 #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text-primary); color: var(--surface-1); padding: 8px 16px; border-radius: 8px; z-index: 50; }
 #tooltip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); box-shadow: 0 4px 16px rgb(0 0 0 / .12); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; z-index: 60; min-width: 160px; }
@@ -157,5 +165,13 @@ details.data-table summary { cursor: pointer; color: var(--text-secondary); font
   .form-grid { grid-template-columns: 1fr; }
   .topbar { padding: 0 12px; gap: 12px; }
   .brand span { display: none; }
+  .brand img { width: 32px; height: 32px; }
 }
 @media print { .topbar, .actions, button { display: none !important; } }
+
+.footer { text-align: center; color: var(--text-secondary); font-size: 12px; padding: 8px 0 28px; }
+
+/* dark-mode overrides ต้องอยู่ท้ายไฟล์เพื่อชนะกฎสีแบรนด์ด้านบน */
+@media (prefers-color-scheme: dark) {
+  .kpi .value, h1, h2 { color: var(--text-primary); }
+}

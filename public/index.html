@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MT Contract Tracker — ติดตามสัญญาเครื่องและยอดน้ำยา</title>
+  <meta name="theme-color" content="#043c70">
+  <link rel="icon" href="/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">MT <span>Contract Tracker</span></div>
+    <a class="brand" href="#/dashboard" style="text-decoration:none"><img src="/logo.jpeg" alt="Medical Trend">Medical Trend <span>Contract Tracker</span></a>
     <nav id="nav">
       <a href="#/dashboard" data-nav="dashboard">ภาพรวม</a>
       <a href="#/alerts" data-nav="alerts">แจ้งเตือน <b id="alert-badge" class="badge" hidden></b></a>
@@ -22,6 +24,7 @@
     </nav>
   </header>
   <main id="app" aria-live="polite"></main>
+  <footer class="footer">© บริษัท เมดิคอลเทรนด์ จำกัด · MT Contract Tracker</footer>
   <dialog id="modal"><form method="dialog" id="modal-form"></form></dialog>
   <div id="toast" role="status" hidden></div>
   <div id="tooltip" role="tooltip" hidden></div>
