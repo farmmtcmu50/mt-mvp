@@ -11,8 +11,8 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "mt-mvp-db"
-# สร้างด้วย: npx wrangler d1 create mt-mvp-db แล้วนำ database_id ที่ได้มาใส่แทนค่านี้
-database_id = "00000000-0000-0000-0000-000000000000"
+# database_id ไม่ใช่ความลับ (ต้องมีสิทธิ์ในบัญชี Cloudflare จึงเข้าถึงได้) — commit ไว้เพื่อให้ deploy อัตโนมัติจาก GitHub ได้
+database_id = "e0f90691-625b-4bf0-ac46-baf8c5187938"
 migrations_dir = "migrations"
 
 # คำนวณ ledger ใหม่ทุกวันเวลา 01:00 น. (เวลาไทย = 18:00 UTC)

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "deploy": "wrangler d1 migrations apply mt-mvp-db --remote && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply mt-mvp-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply mt-mvp-db --remote",
     "db:seed:local": "wrangler d1 execute mt-mvp-db --local --file=seed/demo.sql",
