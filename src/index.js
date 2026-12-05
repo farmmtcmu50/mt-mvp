@@ -665,7 +665,9 @@ function authorized(request, env) {
   const h = request.headers.get('authorization') || '';
   if (!h.startsWith('Basic ')) return false;
   try {
-    const [, pass] = atob(h.slice(6)).split(':');
+    // ตัดเฉพาะ ':' ตัวแรก (ชื่อผู้ใช้) เพื่อให้รหัสผ่านมีเครื่องหมาย ':' ได้ และรองรับอักษรไทย (UTF-8)
+    const decoded = new TextDecoder().decode(Uint8Array.from(atob(h.slice(6)), (ch) => ch.charCodeAt(0)));
+    const pass = decoded.slice(decoded.indexOf(':') + 1);
     return pass === env.APP_PASSWORD;
   } catch { return false; }
 }
