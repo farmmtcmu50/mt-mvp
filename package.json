@@ -1,0 +1,18 @@
+{
+  "name": "mt-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ระบบติดตามสัญญาเครื่องมือแพทย์และยอดน้ำยา (Committed vs Actual) — Cloudflare Workers + D1",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply mt-mvp-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply mt-mvp-db --remote",
+    "db:seed:local": "wrangler d1 execute mt-mvp-db --local --file=seed/demo.sql",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

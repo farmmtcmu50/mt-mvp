@@ -1,0 +1,24 @@
+name = "mt-mvp"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mt-mvp-db"
+# สร้างด้วย: npx wrangler d1 create mt-mvp-db แล้วนำ database_id ที่ได้มาใส่แทนค่านี้
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# คำนวณ ledger ใหม่ทุกวันเวลา 01:00 น. (เวลาไทย = 18:00 UTC)
+[triggers]
+crons = ["0 18 * * *"]
+
+[vars]
+TIMEZONE = "Asia/Bangkok"
+# ตั้งรหัสผ่านด้วย: npx wrangler secret put APP_PASSWORD  (ถ้าไม่ตั้ง จะไม่มีการล็อกอิน — แนะนำใช้ Cloudflare Access)

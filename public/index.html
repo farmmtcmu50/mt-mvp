@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MT Contract Tracker — ติดตามสัญญาเครื่องและยอดน้ำยา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MT <span>Contract Tracker</span></div>
+    <nav id="nav">
+      <a href="#/dashboard" data-nav="dashboard">ภาพรวม</a>
+      <a href="#/alerts" data-nav="alerts">แจ้งเตือน <b id="alert-badge" class="badge" hidden></b></a>
+      <a href="#/contracts" data-nav="contracts">สัญญา</a>
+      <a href="#/instruments" data-nav="instruments">เครื่อง</a>
+      <a href="#/customers" data-nav="customers">ลูกค้า</a>
+      <a href="#/reagents" data-nav="reagents">ยอดน้ำยา</a>
+      <a href="#/settings" data-nav="settings">ตั้งค่า</a>
+    </nav>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <dialog id="modal"><form method="dialog" id="modal-form"></form></dialog>
+  <div id="toast" role="status" hidden></div>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

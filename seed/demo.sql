@@ -1,0 +1,115 @@
+-- ข้อมูลตัวอย่าง (สมมติ) สำหรับทดลองระบบ — ห้ามใช้ใน production
+
+-- รัน: npm run db:seed:local แล้วเปิดระบบกด 'คำนวณใหม่' ที่หน้าภาพรวม
+
+INSERT INTO customers (id, code, name, province, contact_name, phone) VALUES
+ (1,'C0001','คลินิกตัวอย่าง สุขภาพดี','เชียงใหม่','คุณเอ','053-000001'),
+ (2,'C0002','ศูนย์แล็บตัวอย่าง บี','ลำพูน','คุณบี','053-000002'),
+ (3,'C0003','คลินิกเวชกรรมตัวอย่าง ซี','ลำปาง','คุณซี','054-000003'),
+ (4,'C0004','โรงพยาบาลเอกชนตัวอย่าง ดี','เชียงราย','คุณดี','053-000004');
+
+INSERT INTO instruments (id, model, serial_no, cost, received_date, status, current_customer_id) VALUES
+ (1,'iCARE-2100','DEMO-2100-001',180000,'2025-12-01','installed',1),
+ (2,'FL-100','DEMO-FL100-001',95000,'2026-01-10','installed',2),
+ (3,'iCARE-1300','DEMO-1300-001',120000,'2026-02-01','installed',3),
+ (4,'iCARE-1300','DEMO-1300-002',120000,'2026-02-01','installed',4),
+ (5,'iCARE-2100','DEMO-2100-002',180000,'2026-11-20','stock',NULL);
+
+INSERT INTO contracts (id, contract_no, customer_id, instrument_id, contract_type, start_date, months, monthly_rent, min_reagent, min_period, shortfall_policy, sale_price, salesperson) VALUES
+ (1,'PL-2026-001',1,1,'placement','2026-01-01',36,0,12000,'monthly','bill',0,'LSE-A'),
+ (2,'PL-2026-002',2,2,'placement','2026-02-01',12,0,12000,'monthly','carry_forward',0,'LSE-B'),
+ (3,'RT-2026-001',3,3,'rental','2026-03-01',24,5000,0,'monthly','bill',0,'LSE-A'),
+ (4,'SL-2026-001',4,4,'purchase','2026-02-10',12,0,0,'monthly','bill',280000,'LSE-B');
+
+INSERT INTO instrument_events (instrument_id, event_date, event_type, customer_id, contract_id, note) VALUES
+ (1,'2025-12-01','receive',NULL,NULL,'รับเข้าคลัง'),(1,'2026-01-01','install',1,1,'ติดตั้งตามสัญญา PL-2026-001'),
+ (2,'2026-01-10','receive',NULL,NULL,'รับเข้าคลัง'),(2,'2026-02-01','install',2,2,'ติดตั้งตามสัญญา PL-2026-002'),
+ (3,'2026-02-01','receive',NULL,NULL,'รับเข้าคลัง'),(3,'2026-03-01','install',3,3,'ติดตั้งตามสัญญา RT-2026-001'),
+ (4,'2026-02-01','receive',NULL,NULL,'รับเข้าคลัง'),(4,'2026-02-10','install',4,4,'ติดตั้งตามสัญญา SL-2026-001'),
+ (5,'2026-11-20','receive',NULL,NULL,'รับเข้าคลัง');
+
+INSERT INTO reagent_sales (customer_id, period, doc_date, doc_no, sku, sku_name, qty, amount, cost, source) VALUES
+ (1,'2026-01','2026-01-15','IV2026010001','R-CBC-01','CBC Reagent Pack',3,8700,NULL,'manual'),
+ (1,'2026-01','2026-01-25','IV2026010002','R-DIL-02','Diluent 20L',4,5800,NULL,'manual'),
+ (1,'2026-02','2026-02-15','IV2026020003','R-CBC-01','CBC Reagent Pack',2,7920,NULL,'manual'),
+ (1,'2026-02','2026-02-25','IV2026020004','R-DIL-02','Diluent 20L',3,5280,NULL,'manual'),
+ (1,'2026-03','2026-03-15','IV2026030005','R-CBC-01','CBC Reagent Pack',3,9480,NULL,'manual'),
+ (1,'2026-03','2026-03-25','IV2026030006','R-DIL-02','Diluent 20L',4,6320,NULL,'manual'),
+ (1,'2026-04','2026-04-15','IV2026040007','R-CBC-01','CBC Reagent Pack',2,7740,NULL,'manual'),
+ (1,'2026-04','2026-04-25','IV2026040008','R-DIL-02','Diluent 20L',3,5160,NULL,'manual'),
+ (1,'2026-05','2026-05-15','IV2026050009','R-CBC-01','CBC Reagent Pack',3,8460,NULL,'manual'),
+ (1,'2026-05','2026-05-25','IV2026050010','R-DIL-02','Diluent 20L',4,5640,NULL,'manual'),
+ (1,'2026-06','2026-06-15','IV2026060011','R-CBC-01','CBC Reagent Pack',3,8160,NULL,'manual'),
+ (1,'2026-06','2026-06-25','IV2026060012','R-DIL-02','Diluent 20L',3,5440,NULL,'manual'),
+ (1,'2026-07','2026-07-15','IV2026070013','R-CBC-01','CBC Reagent Pack',2,7500,NULL,'manual'),
+ (1,'2026-07','2026-07-25','IV2026070014','R-DIL-02','Diluent 20L',3,5000,NULL,'manual'),
+ (1,'2026-08','2026-08-15','IV2026080015','R-CBC-01','CBC Reagent Pack',2,7080,NULL,'manual'),
+ (1,'2026-08','2026-08-25','IV2026080016','R-DIL-02','Diluent 20L',3,4720,NULL,'manual'),
+ (1,'2026-09','2026-09-15','IV2026090017','R-CBC-01','CBC Reagent Pack',2,6120,NULL,'manual'),
+ (1,'2026-09','2026-09-25','IV2026090018','R-DIL-02','Diluent 20L',3,4080,NULL,'manual'),
+ (1,'2026-10','2026-10-15','IV2026100019','R-CBC-01','CBC Reagent Pack',2,5460,NULL,'manual'),
+ (1,'2026-10','2026-10-25','IV2026100020','R-DIL-02','Diluent 20L',2,3640,NULL,'manual'),
+ (1,'2026-11','2026-11-15','IV2026110021','R-CBC-01','CBC Reagent Pack',2,5040,NULL,'manual'),
+ (1,'2026-11','2026-11-25','IV2026110022','R-DIL-02','Diluent 20L',2,3360,NULL,'manual'),
+ (2,'2026-02','2026-02-15','IV2026020023','R-CBC-01','CBC Reagent Pack',2,5700,NULL,'manual'),
+ (2,'2026-02','2026-02-25','IV2026020024','R-DIL-02','Diluent 20L',2,3800,NULL,'manual'),
+ (2,'2026-03','2026-03-15','IV2026030025','R-CBC-01','CBC Reagent Pack',2,7680,NULL,'manual'),
+ (2,'2026-03','2026-03-25','IV2026030026','R-DIL-02','Diluent 20L',3,5120,NULL,'manual'),
+ (2,'2026-04','2026-04-15','IV2026040027','R-CBC-01','CBC Reagent Pack',2,6600,NULL,'manual'),
+ (2,'2026-04','2026-04-25','IV2026040028','R-DIL-02','Diluent 20L',3,4400,NULL,'manual'),
+ (2,'2026-05','2026-05-15','IV2026050029','R-CBC-01','CBC Reagent Pack',3,8100,NULL,'manual'),
+ (2,'2026-05','2026-05-25','IV2026050030','R-DIL-02','Diluent 20L',3,5400,NULL,'manual'),
+ (2,'2026-06','2026-06-15','IV2026060031','R-CBC-01','CBC Reagent Pack',2,7440,NULL,'manual'),
+ (2,'2026-06','2026-06-25','IV2026060032','R-DIL-02','Diluent 20L',3,4960,NULL,'manual'),
+ (2,'2026-07','2026-07-15','IV2026070033','R-CBC-01','CBC Reagent Pack',2,7740,NULL,'manual'),
+ (2,'2026-07','2026-07-25','IV2026070034','R-DIL-02','Diluent 20L',3,5160,NULL,'manual'),
+ (2,'2026-08','2026-08-15','IV2026080035','R-CBC-01','CBC Reagent Pack',2,6300,NULL,'manual'),
+ (2,'2026-08','2026-08-25','IV2026080036','R-DIL-02','Diluent 20L',3,4200,NULL,'manual'),
+ (2,'2026-09','2026-09-15','IV2026090037','R-CBC-01','CBC Reagent Pack',2,7320,NULL,'manual'),
+ (2,'2026-09','2026-09-25','IV2026090038','R-DIL-02','Diluent 20L',3,4880,NULL,'manual'),
+ (2,'2026-10','2026-10-15','IV2026100039','R-CBC-01','CBC Reagent Pack',2,7080,NULL,'manual'),
+ (2,'2026-10','2026-10-25','IV2026100040','R-DIL-02','Diluent 20L',3,4720,NULL,'manual'),
+ (2,'2026-11','2026-11-15','IV2026110041','R-CBC-01','CBC Reagent Pack',2,7560,NULL,'manual'),
+ (2,'2026-11','2026-11-25','IV2026110042','R-DIL-02','Diluent 20L',3,5040,NULL,'manual'),
+ (3,'2026-03','2026-03-15','IV2026030043','R-CBC-01','CBC Reagent Pack',1,2520,NULL,'manual'),
+ (3,'2026-03','2026-03-25','IV2026030044','R-DIL-02','Diluent 20L',1,1680,NULL,'manual'),
+ (3,'2026-04','2026-04-15','IV2026040045','R-CBC-01','CBC Reagent Pack',1,2280,NULL,'manual'),
+ (3,'2026-04','2026-04-25','IV2026040046','R-DIL-02','Diluent 20L',1,1520,NULL,'manual'),
+ (3,'2026-05','2026-05-15','IV2026050047','R-CBC-01','CBC Reagent Pack',1,3060,NULL,'manual'),
+ (3,'2026-05','2026-05-25','IV2026050048','R-DIL-02','Diluent 20L',1,2040,NULL,'manual'),
+ (3,'2026-06','2026-06-15','IV2026060049','R-CBC-01','CBC Reagent Pack',1,2760,NULL,'manual'),
+ (3,'2026-06','2026-06-25','IV2026060050','R-DIL-02','Diluent 20L',1,1840,NULL,'manual'),
+ (3,'2026-07','2026-07-15','IV2026070051','R-CBC-01','CBC Reagent Pack',1,2940,NULL,'manual'),
+ (3,'2026-07','2026-07-25','IV2026070052','R-DIL-02','Diluent 20L',1,1960,NULL,'manual'),
+ (3,'2026-08','2026-08-15','IV2026080053','R-CBC-01','CBC Reagent Pack',1,2340,NULL,'manual'),
+ (3,'2026-08','2026-08-25','IV2026080054','R-DIL-02','Diluent 20L',1,1560,NULL,'manual'),
+ (3,'2026-09','2026-09-15','IV2026090055','R-CBC-01','CBC Reagent Pack',1,2640,NULL,'manual'),
+ (3,'2026-09','2026-09-25','IV2026090056','R-DIL-02','Diluent 20L',1,1760,NULL,'manual'),
+ (3,'2026-10','2026-10-15','IV2026100057','R-CBC-01','CBC Reagent Pack',1,2460,NULL,'manual'),
+ (3,'2026-10','2026-10-25','IV2026100058','R-DIL-02','Diluent 20L',1,1640,NULL,'manual'),
+ (3,'2026-11','2026-11-15','IV2026110059','R-CBC-01','CBC Reagent Pack',1,2220,NULL,'manual'),
+ (3,'2026-11','2026-11-25','IV2026110060','R-DIL-02','Diluent 20L',1,1480,NULL,'manual'),
+ (4,'2026-02','2026-02-15','IV2026020061','R-CBC-01','CBC Reagent Pack',3,11100,NULL,'manual'),
+ (4,'2026-02','2026-02-25','IV2026020062','R-DIL-02','Diluent 20L',5,7400,NULL,'manual'),
+ (4,'2026-03','2026-03-15','IV2026030063','R-CBC-01','CBC Reagent Pack',1,3720,NULL,'manual'),
+ (4,'2026-03','2026-03-25','IV2026030064','R-DIL-02','Diluent 20L',2,2480,NULL,'manual'),
+ (4,'2026-04','2026-04-15','IV2026040065','R-CBC-01','CBC Reagent Pack',1,4440,NULL,'manual'),
+ (4,'2026-04','2026-04-25','IV2026040066','R-DIL-02','Diluent 20L',2,2960,NULL,'manual'),
+ (4,'2026-05','2026-05-15','IV2026050067','R-CBC-01','CBC Reagent Pack',1,3480,NULL,'manual'),
+ (4,'2026-05','2026-05-25','IV2026050068','R-DIL-02','Diluent 20L',1,2320,NULL,'manual'),
+ (4,'2026-06','2026-06-15','IV2026060069','R-CBC-01','CBC Reagent Pack',1,3960,NULL,'manual'),
+ (4,'2026-06','2026-06-25','IV2026060070','R-DIL-02','Diluent 20L',2,2640,NULL,'manual'),
+ (4,'2026-07','2026-07-15','IV2026070071','R-CBC-01','CBC Reagent Pack',1,2940,NULL,'manual'),
+ (4,'2026-07','2026-07-25','IV2026070072','R-DIL-02','Diluent 20L',1,1960,NULL,'manual'),
+ (4,'2026-08','2026-08-15','IV2026080073','R-CBC-01','CBC Reagent Pack',1,1860,NULL,'manual'),
+ (4,'2026-08','2026-08-25','IV2026080074','R-DIL-02','Diluent 20L',1,1240,NULL,'manual');
+
+-- ค่าเช่าที่รับแล้ว (มี.ค.–ก.ย.) — ต.ค./พ.ย. ค้างชำระ
+INSERT INTO monthly_ledger (contract_id, period, month_index, rent_paid, rent_paid_date) VALUES
+ (3,'2026-03',1,5000,'2026-03-05'),
+ (3,'2026-04',2,5000,'2026-04-05'),
+ (3,'2026-05',3,5000,'2026-05-05'),
+ (3,'2026-06',4,5000,'2026-06-05'),
+ (3,'2026-07',5,5000,'2026-07-05'),
+ (3,'2026-08',6,5000,'2026-08-05'),
+ (3,'2026-09',7,5000,'2026-09-05');
