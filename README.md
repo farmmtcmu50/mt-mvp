@@ -100,6 +100,11 @@ npm test
      npx wrangler secret put APP_PASSWORD
      ```
 
+### Deploy อัตโนมัติ (ตั้งค่าแล้ว)
+
+Repo นี้เชื่อมกับ Cloudflare Workers Builds: ทุกครั้งที่ push ขึ้น branch `main` Cloudflare จะรัน `npm run deploy` ให้เอง
+(อัปเดตโครงสร้างฐานข้อมูลด้วย `wrangler d1 migrations apply --remote` ก่อน แล้วจึง `wrangler deploy`) — ดูผลได้ที่ Workers & Pages → mt-mvp → Deployments
+
 Cron ใน `wrangler.toml` จะคำนวณ ledger ใหม่ทุกวัน 01:00 น. (เวลาไทย) เพื่อให้สถานะเดือนใหม่และการแจ้งเตือนเป็นปัจจุบัน
 
 ## API หลัก
